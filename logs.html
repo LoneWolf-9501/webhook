@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Webhook Logs</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; box-shadow: 0 2px 10px rgba(0,0,0,0.1); background: white; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #008069; color: white; text-transform: uppercase; font-size: 0.9em; }
+        tr:hover { background-color: #f1f1f1; }
+        
+        /* Status Badges */
+        .badge { padding: 4px 8px; border-radius: 4px; color: white; font-size: 0.85em; font-weight: bold; }
+        .status-sent { background-color: #2196F3; } /* Blue */
+        .status-delivered { background-color: #FF9800; } /* Orange */
+        .status-read { background-color: #4CAF50; } /* Green */
+        .status-failed { background-color: #F44336; } /* Red */
+        
+        /* Error Text */
+        .error-text { color: #D32F2F; font-weight: bold; }
+        .empty-logs { text-align: center; padding: 20px; color: #777; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>WhatsApp OTP Logs</h1>
+    <p>Real-time status updates from the Meta Webhook.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Phone Number</th>
+                <th>Status</th>
+                <th>Error Code</th>
+                <th>Error Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in logs %}
+            <tr>
+                <td>{{ row[6] }}</td> 
+                <td>{{ row[2] }}</td>
+                <td>
+                    <span class="badge status-{{ row[3] }}">
+                        {{ row[3] | upper }}
+                    </span>
+                </td>
+                <td>{{ row[4] }}</td>
+                <td class="{% if row[3] == 'failed' %}error-text{% endif %}">
+                    {{ row[5] }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty-logs">No logs received yet. Send a message to test.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor: pointer; background: #333; color: white; border: none; border-radius: 5px;">Refresh Logs</button>
+    </div>
+</body>
+</html>
